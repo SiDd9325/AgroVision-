@@ -10,10 +10,10 @@ const Index: React.FC = () => {
     (async () => {
       try {
         // ✅ Step 1: Check if API is healthy
-        const healthRes = await fetch("http://192.168.0.101:5000/health");
+        const healthRes = await fetch("https://agrovision-backend-20xk.onrender.com/health");
         const healthData = await healthRes.json();
 
-        if (!healthRes.ok || healthData.status !== "healthy") {
+        if (!healthRes.ok || healthData.status !== "ok") {
           console.warn("⚠️ API not healthy or model not loaded.");
           return;
         }
@@ -30,7 +30,7 @@ const Index: React.FC = () => {
         const formData = new FormData();
         formData.append("image", blob, "sample.jpg");
 
-        const predictRes = await fetch("http://192.168.0.101:5000/predict-auto", {
+        const predictRes = await fetch("https://agrovision-backend-20xk.onrender.com/predict-auto", {
           method: "POST",
           body: formData,
         });
@@ -44,7 +44,7 @@ const Index: React.FC = () => {
         }
       } catch (err) {
         console.error(err);
-        setError("Could not connect to Flask API.");
+        setError("Could not connect to Render API.");
       }
     })();
   }, []);
